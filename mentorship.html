@@ -1,0 +1,129 @@
+{% extends 'student_portal/base.html' %}
+
+{% block title %}Mentorship - StudentBridge{% endblock %}
+{% block page_heading %}Mentorship{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>Mentorship 🎓</h1>
+    <p>Get guidance from students who have experience in your interested skills.</p>
+</div>
+
+<div class="three-column">
+    <div class="page-card">
+        <div class="large-icon">🔍</div>
+        <h2>Find a Mentor</h2>
+        <p>Discover students who can guide you.</p>
+        <a href="#opportunities" class="primary-btn">Explore Mentors</a>
+    </div>
+    <div class="page-card">
+        <div class="large-icon">📅</div>
+        <h2>My Sessions</h2>
+        <p>View your scheduled mentorship sessions.</p>
+        <a href="#my-sessions" class="primary-btn">View Sessions</a>
+    </div>
+    <div class="page-card">
+        <div class="large-icon">📝</div>
+        <h2>My Requests</h2>
+        <p>Track requests you sent and received.</p>
+        <a href="#my-requests" class="primary-btn">View Requests</a>
+    </div>
+</div>
+
+<div class="page-card" id="opportunities">
+    <h2>Mentorship Opportunities</h2>
+    <form class="search-form" method="GET">
+        <input
+            type="search"
+            name="skill"
+            value="{{ skill }}"
+            maxlength="100"
+            placeholder="Search mentors by skill, e.g. Django"
+            aria-label="Skill to find a mentor for"
+            required
+        >
+        <button type="submit" class="primary-btn">Find Mentors</button>
+    </form>
+
+    {% if skill %}
+        {% for mentor in mentors %}
+            <div class="info-box">
+                <h3>{{ mentor.user.username }}</h3>
+                <p><strong>Can teach:</strong> {{ mentor.skills_to_teach }}</p>
+                {% if mentor.bio %}<p>{{ mentor.bio }}</p>{% endif %}
+                {% if mentor.department %}<p><strong>Department:</strong> {{ mentor.department }}</p>{% endif %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="send_request">
+                    <input type="hidden" name="mentor_id" value="{{ mentor.user_id }}">
+                    <input type="hidden" name="skill" value="{{ skill }}">
+                    <button type="submit" class="primary-btn">Request Mentorship</button>
+                </form>
+            </div>
+        {% empty %}
+            <p>No mentors currently list “{{ skill }}” as a skill they can teach.</p>
+        {% endfor %}
+    {% else %}
+        <p>Search for a skill to see students who can mentor you.</p>
+    {% endif %}
+</div>
+
+<div class="page-card" id="my-sessions">
+    <h2>My Scheduled Sessions</h2>
+    {% for session in sessions %}
+        <div class="info-box">
+            {% if request.user == session.requester %}
+                <h3>{{ session.skill }} with {{ session.mentor.username }}</h3>
+            {% else %}
+                <h3>{{ session.skill }} with {{ session.requester.username }}</h3>
+            {% endif %}
+            <p>{{ session.scheduled_for|date:"M j, Y, P" }}</p>
+        </div>
+    {% empty %}
+        <p>You have no scheduled mentorship sessions yet.</p>
+    {% endfor %}
+</div>
+
+<div class="page-card" id="my-requests">
+    <h2>Requests You Sent</h2>
+    {% for mentorship_request in sent_requests %}
+        <div class="info-box">
+            <h3>{{ mentorship_request.skill }} with {{ mentorship_request.mentor.username }}</h3>
+            <p>Status: {{ mentorship_request.get_status_display }}</p>
+            {% if mentorship_request.scheduled_for %}
+                <p>Session: {{ mentorship_request.scheduled_for|date:"M j, Y, P" }}</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>You have not sent any mentorship requests.</p>
+    {% endfor %}
+
+    <h2>Incoming Requests</h2>
+    {% for mentorship_request in received_requests %}
+        <div class="info-box">
+            <h3>{{ mentorship_request.skill }} — {{ mentorship_request.requester.username }}</h3>
+            <p>Status: {{ mentorship_request.get_status_display }}</p>
+            {% if mentorship_request.status == 'pending' %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="respond_request">
+                    <input type="hidden" name="request_id" value="{{ mentorship_request.id }}">
+                    <input type="hidden" name="skill" value="{{ skill }}">
+                    <label>
+                        Schedule session
+                        {{ schedule_form.scheduled_for }}
+                    </label>
+                    <button type="submit" name="decision" value="schedule" class="primary-btn">Accept &amp; Schedule</button>
+                    <button type="submit" name="decision" value="declined" class="danger-btn">Decline</button>
+                </form>
+            {% elif mentorship_request.scheduled_for %}
+                <p>Session: {{ mentorship_request.scheduled_for|date:"M j, Y, P" }}</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>You have no incoming mentorship requests.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

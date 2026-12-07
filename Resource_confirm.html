@@ -1,0 +1,25 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete Resource</title>
+    <link rel="stylesheet" href="{% static 'profiles/resource.css' %}">
+</head>
+<body class="resource-page">
+    <main class="delete-shell">
+        <p class="eyebrow">DELETE RESOURCE</p>
+        <h1>Remove this resource?</h1>
+        <p class="delete-name">{{ object.title }}</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button class="delete-button" type="submit">Yes, Delete</button>
+                <a class="cancel-button" href="{% url 'profile-detail' %}">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}StudentBridge{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'student_portal/Dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'student_portal/pages.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="logo">🎓 StudentBridge</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'dashboard' %}"
+               class="{% if active_page == 'dashboard' %}active{% endif %}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{% url 'profile-detail' %}">
+                👤 My Profile
+            </a>
+
+            <a href="{% url 'my_skills' %}"
+               class="{% if active_page == 'skills' %}active{% endif %}">
+                📚 My Skills
+            </a>
+
+            <a href="{% url 'skill_exchange' %}"
+               class="{% if active_page == 'exchange' %}active{% endif %}">
+                🤝 Skill Exchange
+            </a>
+
+            <a href="{% url 'mentorship' %}"
+               class="{% if active_page == 'mentorship' %}active{% endif %}">
+                🎓 Mentorship
+            </a>
+
+            <a href="{% url 'my_progress' %}"
+               class="{% if active_page == 'progress' %}active{% endif %}">
+                📊 My Progress
+            </a>
+
+            <a href="{% url 'account_settings' %}"
+               class="{% if active_page == 'settings' %}active{% endif %}">
+                ⚙️ Account Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}">🚪 Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>{% block page_heading %}Student Dashboard{% endblock %}</h2>
+                <p>Welcome to your learning space</p>
+            </div>
+
+            <a class="top-user" href="{% url 'profile-detail' %}">
+                {{ request.user.username }}
+            </a>
+
+        </header>
+
+        <section class="content">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="page-message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

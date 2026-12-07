@@ -1,0 +1,42 @@
+{% extends "registration/base.html" %}
+{% load i18n %}
+
+{% block content %}
+    <p class="login-box-msg">Sign in to StudentManagement</p>
+
+    {% if user.is_authenticated %}
+        <div class="callout callout-danger">
+            <p>{% trans "You are signed in, but do not have permission to access the admin site." %}</p>
+        </div>
+    {% endif %}
+
+    {% if form.errors %}
+        <div class="callout callout-danger">
+            {{ form.non_field_errors }}
+            {{ form.username.errors }}
+            {{ form.password.errors }}
+        </div>
+    {% endif %}
+
+    <form action="{{ app_path }}" method="post">
+        {% csrf_token %}
+        <div class="admin-login-field">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </div>
+        <div class="admin-login-field">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+        </div>
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100 mt-3">
+            {% trans "Log in" %}
+        </button>
+    </form>
+
+    <a class="btn btn-outline-info w-100 mt-3 student-login-button" href="{% url 'login' %}">
+        Student Login
+    </a>
+{% endblock %}

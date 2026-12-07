@@ -1,0 +1,49 @@
+
+{% extends 'student_portal/base.html' %}
+
+{% block title %}My Skills - StudentBridge{% endblock %}
+{% block page_heading %}My Skills{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>Manage Your Skills 📚</h1>
+    <p>Add skills you can teach and skills you want to learn.</p>
+</div>
+
+<div class="two-column">
+
+    <div class="page-card">
+        <h2>💡 Skills I Can Teach</h2>
+        <p>Share your knowledge with other students.</p>
+
+        <div class="skill-list">
+            <span>Python</span>
+            <span>HTML</span>
+            <span>CSS</span>
+        </div>
+
+        <a href="#" class="primary-btn">+ Add Teaching Skill</a>
+    </div>
+
+    <div class="page-card">
+        <h2>🎯 Skills I Want to Learn</h2>
+        <p>Choose skills you want to improve.</p>
+
+        <div class="skill-list learn">
+            <span>Django</span>
+            <span>React</span>
+            <span>Machine Learning</span>
+        </div>
+
+        <a href="#" class="primary-btn">+ Add Learning Skill</a>
+    </div>
+
+</div>
+
+<div class="page-card">
+    <h2>My Skill Development</h2>
+    <p>Keep adding skills to improve your learning profile.</p>
+</div>
+
+{% endblock %}

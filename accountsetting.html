@@ -1,0 +1,54 @@
+
+{% extends 'student_portal/base.html' %}
+
+{% block title %}Account Settings - StudentBridge{% endblock %}
+{% block page_heading %}Account Settings{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>Account Settings ⚙️</h1>
+    <p>Manage your personal details and account security.</p>
+</div>
+
+<div class="page-card settings-item">
+    <div>
+        <h2>👤 Personal Information</h2>
+        <p>Update your name, email, contact number and address.</p>
+    </div>
+
+    <a href="{% url 'profile-edit' %}" class="primary-btn">
+        Edit Profile
+    </a>
+</div>
+
+<div class="page-card settings-item">
+    <div>
+        <h2>🔐 Password & Security</h2>
+        <p>Change your account password.</p>
+    </div>
+
+    <a href="{% url 'change_password' %}" class="primary-btn">
+        Change Password
+    </a>
+</div>
+
+<div class="page-card settings-item">
+    <div>
+        <h2>📧 Account Email</h2>
+        <p>Current email: {{ request.user.email }}</p>
+    </div>
+</div>
+
+<div class="page-card settings-item">
+    <div>
+        <h2>🚪 Logout</h2>
+        <p>Securely sign out of your StudentBridge account.</p>
+    </div>
+
+    <a href="{% url 'logout' %}" class="danger-btn">
+        Logout
+    </a>
+</div>
+
+{% endblock %}

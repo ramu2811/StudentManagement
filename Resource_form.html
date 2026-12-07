@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload Resource</title>
+    <link rel="stylesheet" href="{% static 'profiles/resource.css' %}">
+</head>
+<body class="resource-page">
+    <main class="resource-shell">
+        <header class="resource-header">
+            <div>
+                <p class="eyebrow">YOUR WORK</p>
+                <h1>Upload Certificate or Project</h1>
+                <p>Add a certificate or project sample to your profile.</p>
+            </div>
+            <a class="back-button" href="{% url 'profile-detail' %}">Back to Profile</a>
+        </header>
+
+        <form class="resource-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button class="upload-button" type="submit">Upload Resource</button>
+                <a class="cancel-button" href="{% url 'profile-detail' %}">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

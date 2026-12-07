@@ -1,0 +1,104 @@
+{% extends 'student_portal/base.html' %}
+
+{% block title %}Skill Exchange - StudentBridge{% endblock %}
+{% block page_heading %}Skill Exchange{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>Skill Exchange 🤝</h1>
+    <p>Learn from other students and share what you know.</p>
+</div>
+
+<div class="page-card">
+    <h2>Find Students</h2>
+    <form class="search-form" method="GET">
+        <input
+            type="search"
+            name="skill"
+            value="{{ skill }}"
+            maxlength="100"
+            placeholder="Search by skill, e.g. Python"
+            aria-label="Skill to search for"
+            required
+        >
+        <button type="submit" class="primary-btn">Search</button>
+    </form>
+</div>
+
+<div class="page-card">
+    <h2>How Skill Exchange Works</h2>
+    <div class="three-column">
+        <div class="info-box">
+            <h3>1. Share Your Skill</h3>
+            <p>Add the skills you can teach to your profile.</p>
+        </div>
+        <div class="info-box">
+            <h3>2. Find a Student</h3>
+            <p>Search for students who teach a skill you want to learn.</p>
+        </div>
+        <div class="info-box">
+            <h3>3. Exchange Knowledge</h3>
+            <p>Send a request and track its status below.</p>
+        </div>
+    </div>
+</div>
+
+<div class="page-card" id="results">
+    <h2>Available Students</h2>
+    {% if skill %}
+        {% for student in students %}
+            <div class="info-box">
+                <h3>{{ student.user.username }}</h3>
+                <p><strong>Can teach:</strong> {{ student.skills_to_teach }}</p>
+                {% if student.bio %}<p>{{ student.bio }}</p>{% endif %}
+                {% if student.department %}<p><strong>Department:</strong> {{ student.department }}</p>{% endif %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="send_request">
+                    <input type="hidden" name="recipient_id" value="{{ student.user_id }}">
+                    <input type="hidden" name="skill" value="{{ skill }}">
+                    <button type="submit" class="primary-btn">Request Skill Exchange</button>
+                </form>
+            </div>
+        {% empty %}
+            <p>No students currently list “{{ skill }}” as a skill they can teach.</p>
+        {% endfor %}
+    {% else %}
+        <p>Search for a skill to find students who can teach it.</p>
+    {% endif %}
+</div>
+
+<div class="page-card" id="requests">
+    <h2>Incoming Skill-Exchange Requests</h2>
+    {% for exchange_request in received_requests %}
+        <div class="info-box">
+            <h3>{{ exchange_request.skill }} — {{ exchange_request.requester.username }}</h3>
+            <p>Status: {{ exchange_request.get_status_display }}</p>
+            {% if exchange_request.status == 'pending' %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="respond_request">
+                    <input type="hidden" name="request_id" value="{{ exchange_request.id }}">
+                    <input type="hidden" name="skill" value="{{ skill }}">
+                    <button type="submit" name="decision" value="accepted" class="primary-btn">Accept</button>
+                    <button type="submit" name="decision" value="declined" class="danger-btn">Decline</button>
+                </form>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>You have no incoming skill-exchange requests.</p>
+    {% endfor %}
+
+    <h2>Requests You Sent</h2>
+    {% for exchange_request in sent_requests %}
+        <div class="info-box">
+            <p><strong>{{ exchange_request.skill }}</strong> with {{ exchange_request.recipient.username }}</p>
+            <p>Status: {{ exchange_request.get_status_display }}</p>
+        </div>
+    {% empty %}
+        <p>You have not sent any skill-exchange requests.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

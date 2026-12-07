@@ -1,0 +1,213 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentBridge Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'student_portal/Dashboard.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            🎓 StudentBridge
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'dashboard' %}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="{% url 'profile-detail' %}">
+                👤 My Profile
+            </a>
+
+            <a href="{% url 'my_skills' %}">
+                📚 My Skills
+            </a>
+
+            <a href="{% url 'skill_exchange' %}">
+                🤝 Skill Exchange
+            </a>
+
+            <a href="{% url 'mentorship' %}">
+                🎓 Mentorship
+            </a>
+
+            <a href="{% url 'my_progress' %}">
+                📊 My Progress
+            </a>
+
+            <a href="{% url 'account_settings' %}">
+                ⚙️ Account Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}">
+                🚪 Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="topbar">
+
+            <div>
+                <h2>Student Dashboard</h2>
+                <p>Welcome to your learning space</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Body -->
+        <section class="content">
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+
+                <div>
+                    <h1>
+                        Welcome, {{ request.user.username }}! 👋
+                    </h1>
+
+                    <p>
+                        Learn new skills, share your knowledge,
+                        connect with students and grow together.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Dashboard Cards -->
+            <div class="section-heading">
+                <h2>Overview</h2>
+                <p>Explore your learning activities</p>
+            </div>
+
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <div class="card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>
+                        View and update your personal information.
+                    </p>
+
+                    <a href="{% url 'profile-detail' %}">
+                        View Profile →
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>My Skills</h3>
+                    <p>
+                        Manage the skills you can teach and want to learn.
+                    </p>
+
+                    <a href="{% url 'my_skills' %}">
+                        Explore Skills →
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Skill Exchange</h3>
+                    <p>
+                        Connect with students and exchange knowledge.
+                    </p>
+
+                    <a href="{% url 'skill_exchange' %}">
+                        Find Students →
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Mentorship</h3>
+                    <p>
+                        Find mentors and request learning sessions.
+                    </p>
+
+                    <a href="{% url 'mentorship' %}">
+                        Find Mentors →
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>My Progress</h3>
+                    <p>
+                        Track your learning journey and achievements.
+                    </p>
+
+                    <a href="{% url 'my_progress' %}">
+                        View Progress →
+                    </a>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Account Settings</h3>
+                    <p>
+                        Manage your account and password.
+                    </p>
+
+                    <a href="{% url 'account_settings' %}">
+                        Manage Account →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- Bottom Section -->
+            <div class="learning-section">
+
+                <h2>Start Your Learning Journey!</h2>
+
+                <p>
+                    Add your skills, find students with similar interests
+                    and start exchanging knowledge.
+                </p>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Logout</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'student_portal/Style.css' %}">
+    </head>
+    <body class="auth-page">
+        <main class="container">
+            <h1>Logout</h1>
+            <p>You have been logged out.</p>
+            <a class="nav-btn" href="{% url 'login' %}">Login again</a>
+        </main>
+    </body>
+</html>

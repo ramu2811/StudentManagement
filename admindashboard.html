@@ -1,0 +1,284 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentManagement Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{% static 'student_portal/admindashboard.css' %}">
+</head>
+
+<body class="admin-dashboard-page">
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="brand">
+            🎓 StudentManageent
+            <small>ADMIN PANEL</small>
+        </div>
+
+        <nav>
+
+            <a href="{% url 'admin_dashboard' %}" class="active">
+                🏠 Dashboard
+            </a>
+
+            <a href="/admin/auth/user/">
+                👨‍🎓 Students & Users
+            </a>
+
+            <a href="/admin/Student_portal/studentprofile/">
+                👤 Student Profiles
+            </a>
+
+            <a href="#skills">
+                📚 Skills Management
+            </a>
+
+            <a href="#exchange">
+                🤝 Skill Exchange
+            </a>
+
+            <a href="#mentorship">
+                🎓 Mentorship
+            </a>
+
+            <a href="#progress">
+                📊 Learning Progress
+            </a>
+
+            <a href="/admin/">
+                ⚙️ Django Administration
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}">🚪 Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Manage your StudentManagement platform</p>
+            </div>
+
+            <div class="admin-user">
+                <span class="avatar">A</span>
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+            <!-- Welcome -->
+            <div class="welcome">
+
+                <div>
+                    <h1>Welcome, Admin! 👋</h1>
+
+                    <p>
+                        Monitor students, manage platform activities
+                        and keep StudentManagement running smoothly.
+                    </p>
+                </div>
+
+                <a href="/admin/" class="admin-btn">
+                    Open Django Admin →
+                </a>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="section-title">
+                <h2>Platform Overview</h2>
+                <p>Student account statistics</p>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">👨‍🎓</div>
+                    <p>Total Students</p>
+                    <h2>{{ total_students }}</h2>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">✅</div>
+                    <p>Active Students</p>
+                    <h2>{{ active_students }}</h2>
+                </div>
+
+                <div class="stat-card red">
+                    <div class="stat-icon">⏸️</div>
+                    <p>Inactive Students</p>
+                    <h2>{{ inactive_students }}</h2>
+                </div>
+
+                <div class="stat-card purple">
+                    <div class="stat-icon">👥</div>
+                    <p>Regular User Accounts</p>
+                    <h2>{{ total_users }}</h2>
+                </div>
+
+            </div>
+
+
+            <!-- Recent students -->
+            <div class="section-title">
+                <h2>Recently Registered Students</h2>
+                <p>Latest student profiles</p>
+            </div>
+
+
+            <div class="table-card">
+
+                <div class="table-heading">
+                    <h3>Student Records</h3>
+
+                    <a href="/admin/Student_portal/studentprofile/">
+                        View All →
+                    </a>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for student in recent_students %}
+
+                            <tr>
+
+                                <td>{{ student.id }}</td>
+
+                                <td>{{ student.fullname }}</td>
+
+                                <td>{{ student.user.username }}</td>
+
+                                <td>{{ student.user.email }}</td>
+
+                                <td>
+                                    {% if student.user.is_active %}
+                                        <span class="status active">
+                                            Active
+                                        </span>
+                                    {% else %}
+                                        <span class="status inactive">
+                                            Inactive
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="5">
+                                    No student records available.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Management shortcuts -->
+            <div class="section-title">
+                <h2>Management Center</h2>
+                <p>Quick access to platform modules</p>
+            </div>
+
+
+            <div class="management-grid">
+
+                <a href="/admin/" class="management-card">
+                    <span>👨‍🎓</span>
+                    <h3>Student Management</h3>
+                    <p>Manage accounts and student information.</p>
+                </a>
+
+                <div class="management-card" id="skills">
+                    <span>📚</span>
+                    <h3>Skills Management</h3>
+                    <p>Manage teaching and learning skills.</p>
+                    <small>Model integration pending</small>
+                </div>
+
+                <div class="management-card" id="exchange">
+                    <span>🤝</span>
+                    <h3>Skill Exchange</h3>
+                    <p>Monitor student exchange requests.</p>
+                    <small>Model integration pending</small>
+                </div>
+
+                <div class="management-card" id="mentorship">
+                    <span>🎓</span>
+                    <h3>Mentorship</h3>
+                    <p>Manage mentor requests and sessions.</p>
+                    <small>Model integration pending</small>
+                </div>
+
+                <div class="management-card" id="progress">
+                    <span>📊</span>
+                    <h3>Learning Progress</h3>
+                    <p>Monitor student learning achievements.</p>
+                    <small>Model integration pending</small>
+                </div>
+
+                <a href="/admin/" class="management-card">
+                    <span>⚙️</span>
+                    <h3>Platform Settings</h3>
+                    <p>Open Django administration and permissions.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Student Profile</title>
+    <link rel="stylesheet" href="{% static 'profiles/edit_profile.css' %}">
+</head>
+<body class="edit-profile-page">
+    <main class="edit-profile-shell">
+        <header class="edit-profile-header">
+            <div>
+                <p class="eyebrow">MY PROFILE</p>
+                <h1>Edit Student Profile</h1>
+                <p>Update your profile picture, details, and learning interests.</p>
+            </div>
+            <a class="back-button" href="{% url 'profile-detail' %}">Back to Profile</a>
+        </header>
+
+        <form class="profile-form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-field {% if field.name == 'bio' or field.name == 'skills_to_teach' or field.name == 'skills_to_learn' %}form-field-wide{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button class="save-button" type="submit">Save Profile</button>
+                <a class="cancel-button" href="{% url 'profile-detail' %}">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Profile Page</title>
+        {% load static %}
+        <link rel="stylesheet" type="text/css" href="{% static 'student_portal/Style.css' %}">
+    </head>
+    <body class="profile-page">
+        <main class="container profile-card">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            <h1>Your Profile</h1>
+            <p class="profile-username">Signed in as <strong>{{ user.username }}</strong></p>
+            <form method="post" action="{% url 'profile' %}">
+                {% csrf_token %}
+                <label for="{{ form.fullname.id_for_label }}">{{ form.fullname.label }}</label>
+                {{ form.fullname }}
+                {{ form.fullname.errors }}
+
+                <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+
+                <label for="{{ form.contactnumber.id_for_label }}">{{ form.contactnumber.label }}</label>
+                {{ form.contactnumber }}
+                {{ form.contactnumber.errors }}
+
+                <input type="submit" value="Save Profile">
+            </form>
+            <a class="nav-btn" href="{% url 'logout' %}">Logout</a>
+        </main>
+    </body>
+</html>

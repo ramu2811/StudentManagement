@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ request.user.username }} | Student Profile</title>
+    <link rel="stylesheet" href="{% static 'profiles/profile.css' %}">
+</head>
+<body class="profile-page">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'profile-detail' %}">Student Portal</a>
+            <nav class="topbar-actions" aria-label="Profile actions">
+                <a class="button button-secondary" href="{% url 'dashboard' %}">Dashboard</a>
+                <a class="button button-secondary" href="{% url 'profile-edit' %}">Edit Profile</a>
+                <a class="button button-primary" href="{% url 'resource-add' %}">Upload Resource</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="profile-shell">
+        <section class="profile-hero">
+            <div class="avatar">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile picture of {{ request.user.username }}">
+                {% else %}
+                    <span>{{ request.user.username|first|upper }}</span>
+                {% endif %}
+            </div>
+            <div class="hero-copy">
+                <p class="eyebrow">STUDENT PROFILE</p>
+                <h1>{{ request.user.username }}</h1>
+                <p class="hero-subtitle">Your learning profile and shared work</p>
+            </div>
+        </section>
+
+        <section class="details-grid" aria-label="Profile details">
+            <article class="detail-card about-card">
+                <p class="eyebrow">ABOUT</p>
+                <h2>About me</h2>
+                <p class="detail-value">{{ profile.bio|default:"No bio added yet." }}</p>
+            </article>
+            <article class="detail-card">
+                <p class="eyebrow">STUDY</p>
+                <h2>Department</h2>
+                <p class="detail-value">{{ profile.department|default:"Not specified" }}</p>
+            </article>
+            <article class="detail-card">
+                <p class="eyebrow">SHARING</p>
+                <h2>Skills I can teach</h2>
+                <p class="detail-value">{{ profile.skills_to_teach|default:"Not added yet." }}</p>
+            </article>
+            <article class="detail-card">
+                <p class="eyebrow">LEARNING</p>
+                <h2>Skills I want to learn</h2>
+                <p class="detail-value">{{ profile.skills_to_learn|default:"Not added yet." }}</p>
+            </article>
+        </section>
+
+        <section class="resources-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR WORK</p>
+                    <h2>Certificates and project samples</h2>
+                </div>
+                <a class="button button-primary" href="{% url 'resource-add' %}">Add Resource</a>
+            </div>
+
+            <div class="resource-list">
+                {% for resource in resources %}
+                    <article class="resource-card">
+                        <div class="resource-info">
+                            <span class="resource-type">{{ resource.get_resource_type_display }}</span>
+                            <h3>{{ resource.title }}</h3>
+                            <a class="file-link" href="{{ resource.file.url }}" target="_blank" rel="noopener noreferrer">View file</a>
+                        </div>
+                        <form method="post" action="{% url 'resource-delete' resource.pk %}">
+                            {% csrf_token %}
+                            <button class="button button-danger" type="submit">Delete</button>
+                        </form>
+                    </article>
+                {% empty %}
+                    <div class="empty-state">
+                        <h3>No resources yet</h3>
+                        <p>Upload a certificate or project sample to show your work here.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>
